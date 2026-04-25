@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Notre Histoire — Ferme Beldi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   TOKENS & RESET
+══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#F5EDD8;  --linen:#EBD9B8;  --warm:#FAF6ED;
+  --sand:#C8B285;   --sand-d:#A8925A;
+  --terra:#B85A28;  --terra-l:#D4724A; --terra-p:#F0E0D4;
+  --olive:#3C4926;  --olive-m:#5A6A38; --olive-p:#E8EDDE;
+  --brown:#1C1208;  --brown-m:#3A2810; --brown-l:#5C3E20;
+  --muted:#7A6648;  --muted-l:#A89070;
+  --font-d:'Cormorant Garamond',Georgia,serif;
+  --font-ar:'Amiri',serif;
+  --font-b:'DM Sans',sans-serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --spring:cubic-bezier(.22,.68,0,1.2);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--warm);color:var(--brown);overflow-x:hidden;cursor:none}
+a,button{cursor:none;text-decoration:none}
+img{display:block}
+
+/* grain */
+body::before{content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.025;pointer-events:none;z-index:9000}
+
+/* ══════════════════════════════════════════
+   CURSOR
+══════════════════════════════════════════ */
+#cur{width:9px;height:9px;background:var(--terra);border-radius:50%;
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9990;
+  mix-blend-mode:multiply;}
+#curR{width:36px;height:36px;border:1.5px solid var(--terra);border-radius:50%;
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9989;opacity:.5;
+  transition:width .35s,height .35s,border-color .35s,opacity .35s}
+#curR.h{width:56px;height:56px;border-color:var(--olive);opacity:.3}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:800;
+  padding:22px 64px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:padding .4s,background .5s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+nav.stuck{
+  background:rgba(245,237,216,.94);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  padding:14px 64px;
+  border-color:rgba(184,90,40,.1);
+}
+/* transparent nav for dark hero */
+nav.dark-hero .logo-text{color:var(--cream)}
+nav.dark-hero .nav-links a{color:rgba(200,178,133,.6)}
+nav.dark-hero .nav-links a:hover{color:var(--cream)}
+nav.dark-hero .cart-btn{color:var(--cream)}
+nav.dark-hero .btn-wa-sm{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+nav.dark-hero.stuck .logo-text{color:var(--brown)}
+nav.dark-hero.stuck .nav-links a{color:var(--muted)}
+nav.dark-hero.stuck .cart-btn{color:var(--brown)}
+nav.dark-hero.stuck .btn-wa-sm{background:var(--olive);border:none}
+
+.logo{display:flex;align-items:center;gap:10px}
+.logo-gem{width:23px;height:23px;background:var(--terra);border-radius:50% 50% 50% 0;transform:rotate(-45deg);flex-shrink:0;transition:transform .5s var(--spring)}
+.logo:hover .logo-gem{transform:rotate(0deg) scale(1.1)}
+.logo-text{font-family:var(--font-d);font-size:1.45rem;font-weight:600;color:var(--brown);letter-spacing:.02em;transition:color .4s}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);transition:color .3s;position:relative}
+.nav-links a:hover,.nav-links a.on{color:var(--terra)}
+.nav-links a.on::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--terra)}
+.nav-r{display:flex;align-items:center;gap:18px}
+.cart-btn{display:flex;align-items:center;gap:8px;background:none;border:none;font-family:var(--font-b);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brown);transition:color .4s}
+.cart-dot{min-width:19px;height:19px;padding:0 4px;background:var(--terra);color:#fff;border-radius:99px;font-size:.63rem;font-weight:500;display:flex;align-items:center;justify-content:center}
+.btn-wa-sm{padding:9px 22px;background:var(--olive);color:var(--cream);border:none;font-family:var(--font-b);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:background .3s,transform .2s}
+.btn-wa-sm:hover{background:var(--olive-m);transform:translateY(-1px)}
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL SYSTEM
+══════════════════════════════════════════ */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rvL{opacity:0;transform:translateX(-32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rvL.in{opacity:1;transform:none}
+.rvR{opacity:0;transform:translateX(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rvR.in{opacity:1;transform:none}
+.rvS{opacity:0;transform:scale(.96);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rvS.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* ══════════════════════════════════════════
+   ▌ HERO — FULL SCREEN CINEMATIC
+══════════════════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+}
+
+/* left — dark story side */
+.hero-left{
+  background:var(--brown);
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:80px 72px;
+  position:relative;overflow:hidden;
+}
+.hero-left-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 70%,rgba(184,90,40,.18),transparent),
+    radial-gradient(ellipse 80% 60% at 80% 20%,rgba(61,73,38,.22),transparent);
+}
+/* large decorative Arabic calligraphy */
+.hero-calligraphy{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--font-ar);
+  font-size:18rem;font-weight:700;
+  color:rgba(255,255,255,.025);
+  line-height:1;pointer-events:none;
+  user-select:none;white-space:nowrap;
+}
+.hero-eyebrow{
+  font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(200,178,133,.5);
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:22px;
+  position:relative;z-index:1;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--terra);flex-shrink:0}
+.hero-h1{
+  font-family:var(--font-d);
+  font-size:clamp(3.8rem,7vw,8rem);
+  font-weight:300;line-height:.92;
+  color:var(--cream);
+  position:relative;z-index:1;
+  margin-bottom:32px;
+}
+.hero-h1 em{font-style:italic;color:var(--terra-l);display:block}
+.hero-sub{
+  font-size:.9rem;font-weight:300;
+  color:rgba(200,178,133,.62);
+  max-width:380px;line-height:1.85;
+  position:relative;z-index:1;
+  margin-bottom:48px;
+}
+.hero-cta-row{
+  display:flex;align-items:center;gap:20px;
+  position:relative;z-index:1;
+}
+.btn-terra{
+  padding:15px 34px;border:none;border-radius:2px;
+  background:var(--terra);color:var(--cream);
+  font-family:var(--font-b);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;
+  transition:background .3s,transform .2s,box-shadow .3s;
+}
+.btn-terra:hover{background:var(--terra-l);transform:translateY(-2px);box-shadow:0 12px 32px rgba(184,90,40,.35)}
+.btn-outline-light{
+  padding:15px 28px;
+  background:transparent;color:rgba(200,178,133,.7);
+  border:1px solid rgba(200,178,133,.25);
+  font-family:var(--font-b);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;
+  border-radius:2px;transition:all .3s;
+}
+.btn-outline-light:hover{border-color:rgba(200,178,133,.6);color:var(--cream)}
+/* scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:36px;left:72px;
+  display:flex;align-items:center;gap:14px;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(200,178,133,.35);
+  z-index:1;
+}
+.scroll-line{width:48px;height:1px;background:rgba(200,178,133,.25);flex-shrink:0;overflow:hidden;position:relative}
+.scroll-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--terra);animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%{left:-100%}50%{left:0}100%{left:100%}}
+
+/* right — image mosaic */
+.hero-right{
+  display:grid;
+  grid-template-rows:1.3fr 1fr;
+  grid-template-columns:1fr 1fr;
+  gap:3px;
+  background:var(--linen);
+}
+.hrc{position:relative;overflow:hidden}
+.hrc img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;filter:saturate(.78) contrast(1.08) brightness(.96);
+  transition:transform 1.4s var(--ease),filter .6s;
+}
+.hrc:hover img{transform:scale(1.06);filter:saturate(.92) brightness(1)}
+/* big cell */
+.hrc.big{grid-row:1/3}
+.hrc .hrc-label{
+  position:absolute;bottom:14px;left:14px;
+  font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.8);padding:5px 12px;
+  background:rgba(28,18,8,.6);backdrop-filter:blur(6px);
+  border-radius:1px;
+  opacity:0;transform:translateY(6px);transition:all .35s;
+}
+.hrc:hover .hrc-label{opacity:1;transform:translateY(0)}
+/* gradient fallbacks */
+.bg-farm{background:linear-gradient(145deg,#3C4926,#1C1208)}
+.bg-morning{background:linear-gradient(145deg,#5C3E18,#1C1208)}
+.bg-cow{background:linear-gradient(145deg,#2E4020,#1C1208)}
+.bg-hand{background:linear-gradient(145deg,#4A3820,#1C1208)}
+
+/* year stamp */
+.hero-year-stamp{
+  position:absolute;bottom:36px;right:40px;
+  font-family:var(--font-d);
+  font-size:7rem;font-weight:300;line-height:1;
+  color:rgba(255,255,255,.03);pointer-events:none;user-select:none;
+}
+
+/* ══════════════════════════════════════════
+   ▌ MARQUEE
+══════════════════════════════════════════ */
+.marquee-bar{background:var(--terra);padding:13px 0;overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+.mi{white-space:nowrap;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);padding:0 52px;display:flex;align-items:center;gap:52px;font-weight:300}
+.mdot{width:4px;height:4px;background:rgba(244,237,216,.4);border-radius:50%;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════════════════════════════════════
+   ▌ OPENING QUOTE
+══════════════════════════════════════════ */
+.opening-quote{
+  background:var(--warm);
+  padding:96px 72px;
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:80px;
+  align-items:center;
+}
+.oq-label{
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);
+  writing-mode:vertical-lr;
+  transform:rotate(180deg);
+  align-self:flex-end;
+  padding-bottom:4px;
+}
+.oq-content{}
+.oq-mark{
+  font-family:var(--font-d);
+  font-size:9rem;line-height:.7;color:var(--terra);
+  opacity:.15;font-weight:300;margin-bottom:-20px;
+  display:block;
+}
+.oq-text{
+  font-family:var(--font-d);
+  font-size:clamp(1.8rem,3vw,3rem);
+  font-weight:300;line-height:1.35;
+  color:var(--brown);
+  font-style:italic;
+}
+.oq-text em{font-style:normal;color:var(--terra)}
+.oq-attr{
+  margin-top:28px;font-size:.78rem;
+  color:var(--muted);font-weight:300;
+  display:flex;align-items:center;gap:14px;
+}
+.oq-attr::before{content:'';width:32px;height:1px;background:var(--sand);flex-shrink:0}
+
+/* ══════════════════════════════════════════
+   ▌ ORIGIN STORY — SPLIT IMMERSIVE
+══════════════════════════════════════════ */
+.origin{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:90vh;
+}
+.origin-img{
+  position:relative;overflow:hidden;
+}
+.origin-img img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:saturate(.72) sepia(.1) contrast(1.1) brightness(.92);
+  transition:transform 12s ease;
+}
+.origin:hover .origin-img img{transform:scale(1.04)}
+.origin-img-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 55%,var(--cream));
+}
+.origin-text{
+  background:var(--cream);
+  padding:96px 80px 96px 64px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;
+}
+/* giant decorative quote */
+.origin-text::before{
+  content:'"';
+  position:absolute;top:40px;left:56px;
+  font-family:var(--font-d);font-size:14rem;
+  color:rgba(184,90,40,.06);line-height:1;
+  pointer-events:none;
+}
+.section-eyebrow{
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terra);display:flex;align-items:center;gap:14px;
+  margin-bottom:20px;
+}
+.section-eyebrow::before{content:'';width:28px;height:1px;background:var(--terra);flex-shrink:0}
+.section-title{
+  font-family:var(--font-d);
+  font-size:clamp(2.4rem,3.5vw,3.8rem);
+  font-weight:300;line-height:1.06;
+  color:var(--brown);margin-bottom:28px;
+}
+.section-title em{font-style:italic;color:var(--terra)}
+.body-text{
+  font-size:.92rem;font-weight:300;line-height:1.92;
+  color:var(--muted);margin-bottom:20px;
+}
+.body-text strong{color:var(--brown);font-weight:400}
+.body-text + .body-text{margin-top:0}
+.origin-signature{
+  font-family:var(--font-d);font-size:2rem;font-style:italic;
+  color:var(--terra);margin-top:36px;margin-bottom:4px;
+}
+.origin-since{
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* floating stat cards */
+.stat-float{
+  position:absolute;background:var(--brown);color:var(--cream);
+  padding:22px 28px;border-radius:3px;
+}
+.stat-float.sf1{top:80px;right:-16px}
+.stat-float.sf2{bottom:100px;right:-16px}
+.stat-num{
+  font-family:var(--font-d);font-size:2.6rem;font-weight:300;
+  color:var(--terra-l);line-height:1;
+}
+.stat-lbl{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-top:4px}
+
+/* ══════════════════════════════════════════
+   ▌ STATS BAND
+══════════════════════════════════════════ */
+.stats-band{
+  background:var(--brown);
+  padding:72px 72px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;position:relative;overflow:hidden;
+}
+.stats-band::before{
+  content:'BELDI';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--font-d);font-size:22vw;font-weight:300;
+  color:rgba(255,255,255,.018);pointer-events:none;user-select:none;
+  white-space:nowrap;letter-spacing:.05em;
+}
+.stat-item{
+  padding:48px 44px;
+  border:1px solid rgba(255,255,255,.05);
+  position:relative;overflow:hidden;
+  transition:background .4s;
+}
+.stat-item:hover{background:rgba(255,255,255,.03)}
+.stat-item::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--terra);transform:scaleX(0);transform-origin:left;
+  transition:transform .6s var(--ease);
+}
+.stat-item:hover::before{transform:scaleX(1)}
+.si-number{
+  font-family:var(--font-d);font-size:4.5rem;font-weight:300;
+  color:var(--terra-l);line-height:1;margin-bottom:10px;
+}
+.si-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);font-weight:400}
+.si-desc{font-size:.8rem;color:rgba(200,178,133,.45);font-weight:300;line-height:1.65;margin-top:8px}
+
+/* ══════════════════════════════════════════
+   ▌ TIMELINE
+══════════════════════════════════════════ */
+.timeline-section{
+  padding:112px 0;
+  background:var(--warm);
+  position:relative;overflow:hidden;
+}
+.timeline-header{
+  padding:0 72px;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:end;
+  margin-bottom:80px;
+}
+.tl-intro-text{
+  font-size:.92rem;font-weight:300;line-height:1.88;
+  color:var(--muted);align-self:end;
+}
+
+/* The timeline itself */
+.timeline{
+  padding:0 72px;
+  position:relative;
+}
+/* vertical line */
+.timeline::before{
+  content:'';
+  position:absolute;left:calc(72px + 50% - .5px);top:0;bottom:0;
+  width:1px;background:var(--linen);
+}
+
+.tl-item{
+  display:grid;
+  grid-template-columns:1fr 48px 1fr;
+  gap:0;
+  margin-bottom:64px;
+  align-items:start;
+}
+/* alternate: odd items — text left, img right */
+.tl-item:nth-child(even) .tl-text{order:3}
+.tl-item:nth-child(even) .tl-center{order:2}
+.tl-item:nth-child(even) .tl-visual{order:1}
+
+.tl-text{
+  padding:0 40px;
+  padding-top:8px;
+}
+.tl-item:nth-child(even) .tl-text{padding-left:40px;padding-right:0}
+.tl-year{
+  font-family:var(--font-d);font-size:3.5rem;font-weight:300;
+  color:var(--terra);line-height:1;margin-bottom:12px;
+  display:flex;align-items:baseline;gap:8px;
+}
+.tl-year small{font-size:1rem;color:var(--muted);letter-spacing:.06em;font-family:var(--font-b);font-weight:300}
+.tl-event-title{
+  font-family:var(--font-d);font-size:1.7rem;font-weight:400;
+  color:var(--brown);margin-bottom:12px;line-height:1.15;
+}
+.tl-event-title em{font-style:italic;color:var(--terra)}
+.tl-event-desc{
+  font-size:.86rem;font-weight:300;line-height:1.85;
+  color:var(--muted);
+}
+.tl-event-ar{
+  font-family:var(--font-ar);font-size:.92rem;
+  color:rgba(122,100,72,.4);margin-top:8px;
+}
+
+/* center dot */
+.tl-center{
+  display:flex;flex-direction:column;align-items:center;
+  padding-top:12px;
+  position:relative;z-index:1;
+}
+.tl-dot{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--cream);border:2px solid var(--terra);
+  flex-shrink:0;
+  transition:background .3s,transform .3s;
+}
+.tl-item:hover .tl-dot{background:var(--terra);transform:scale(1.3)}
+
+/* visual side */
+.tl-visual{
+  padding:0 40px;
+}
+.tl-item:nth-child(even) .tl-visual{padding-left:0;padding-right:40px}
+.tl-img{
+  border-radius:4px;overflow:hidden;
+  height:260px;position:relative;
+  background:var(--linen);
+}
+.tl-img img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:saturate(.78) contrast(1.06);
+  transition:transform .8s var(--ease);
+}
+.tl-item:hover .tl-img img{transform:scale(1.04)}
+.tl-img-caption{
+  position:absolute;bottom:14px;left:14px;
+  font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.7);padding:5px 12px;
+  background:rgba(28,18,8,.55);backdrop-filter:blur(4px);
+  border-radius:1px;
+}
+
+/* year milestone tag */
+.tl-milestone{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 12px;border-radius:99px;
+  margin-bottom:12px;width:fit-content;
+}
+
+/* ══════════════════════════════════════════
+   ▌ PULL QUOTE
+══════════════════════════════════════════ */
+.pull-quote{
+  background:var(--olive);
+  padding:100px 72px;
+  display:grid;grid-template-columns:1fr 2fr;
+  gap:80px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.pull-quote::before{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:360px;height:360px;border-radius:50%;
+  background:rgba(255,255,255,.03);pointer-events:none;
+}
+.pull-quote::after{
+  content:'';position:absolute;left:80px;bottom:-80px;
+  width:260px;height:260px;border-radius:50%;
+  background:rgba(255,255,255,.03);pointer-events:none;
+}
+.pq-left{}
+.pq-label{
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(200,178,133,.4);margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.pq-label::before{content:'';width:24px;height:1px;background:rgba(200,178,133,.3)}
+.pq-author-name{
+  font-family:var(--font-d);font-size:2rem;font-style:italic;
+  color:var(--cream);margin-bottom:4px;
+}
+.pq-author-role{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);font-weight:300}
+.pq-text{
+  font-family:var(--font-d);
+  font-size:clamp(1.7rem,2.8vw,2.8rem);
+  font-weight:300;line-height:1.38;
+  color:var(--cream);font-style:italic;
+  position:relative;z-index:1;
+}
+.pq-text em{font-style:normal;color:var(--terra-l)}
+.pq-ar{
+  font-family:var(--font-ar);
+  font-size:1.1rem;color:rgba(200,178,133,.3);
+  margin-top:18px;
+  display:block;
+}
+
+/* ══════════════════════════════════════════
+   ▌ THE FARM — FULL BLEED IMMERSIVE
+══════════════════════════════════════════ */
+.farm-section{
+  padding:112px 0 0;
+  background:var(--warm);
+}
+.farm-header{
+  padding:0 72px 64px;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:end;
+}
+.farm-desc{
+  font-size:.92rem;font-weight:300;line-height:1.88;color:var(--muted);
+}
+.farm-desc strong{color:var(--brown);font-weight:400}
+
+/* Full-width mosaic */
+.farm-mosaic{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  grid-template-rows:360px 260px;
+  gap:3px;
+}
+.fm{position:relative;overflow:hidden;background:var(--linen)}
+.fm img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:saturate(.78) contrast(1.08) brightness(.96);
+  transition:transform 1.2s var(--ease),filter .6s;
+}
+.fm:hover img{transform:scale(1.06);filter:saturate(.92) brightness(1)}
+.fm.tall{grid-row:1/3}
+.fm-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,18,8,.7) 0%,transparent 50%);
+  z-index:1;pointer-events:none;
+}
+.fm-caption{
+  position:absolute;bottom:20px;left:20px;z-index:2;
+  font-family:var(--font-d);font-size:1.2rem;font-weight:300;
+  color:var(--cream);font-style:italic;
+}
+
+/* ══════════════════════════════════════════
+   ▌ DAY IN THE LIFE
+══════════════════════════════════════════ */
+.daylife{
+  background:var(--cream);
+  padding:112px 72px;
+}
+.daylife-header{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:end;margin-bottom:72px;
+}
+.dl-intro{font-size:.92rem;font-weight:300;line-height:1.88;color:var(--muted)}
+.dl-intro strong{color:var(--brown);font-weight:400}
+
+.dl-steps{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  position:relative;
+}
+/* connecting line */
+.dl-steps::before{
+  content:'';position:absolute;top:28px;left:28px;right:28px;
+  height:1px;background:var(--linen);z-index:0;
+}
+.dl-step{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;position:relative;z-index:1;
+  padding:0 16px;
+  transition:transform .3s;
+}
+.dl-step:hover{transform:translateY(-6px)}
+.dl-icon-wrap{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:18px;
+  transition:transform .3s var(--spring);
+  flex-shrink:0;
+}
+.dl-step:hover .dl-icon-wrap{transform:scale(1.12)}
+.dl-time{
+  font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--terra);margin-bottom:6px;font-weight:400;
+}
+.dl-title{
+  font-family:var(--font-d);font-size:1.15rem;font-weight:400;
+  color:var(--brown);margin-bottom:6px;line-height:1.15;
+}
+.dl-desc{font-size:.76rem;font-weight:300;color:var(--muted);line-height:1.65}
+
+/* ══════════════════════════════════════════
+   ▌ VALUES
+══════════════════════════════════════════ */
+.values-section{
+  background:var(--warm);
+  padding:112px 72px;
+}
+.values-header{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:end;margin-bottom:72px;
+}
+.values-intro{font-size:.92rem;font-weight:300;line-height:1.88;color:var(--muted)}
+
+.values-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+  background:var(--linen);
+}
+.val-item{
+  background:var(--warm);
+  padding:56px 52px;
+  position:relative;overflow:hidden;
+  transition:background .4s;
+  display:flex;flex-direction:column;
+  gap:20px;
+}
+.val-item:hover{background:var(--cream)}
+/* color accent sweep on hover */
+.val-item::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;transform:scaleX(0);transform-origin:left;
+  transition:transform .7s var(--ease);
+}
+.val-item:hover::after{transform:scaleX(1)}
+.val-num{
+  font-family:var(--font-d);font-size:5rem;font-weight:300;
+  line-height:1;opacity:.06;position:absolute;
+  top:28px;right:40px;pointer-events:none;
+}
+.val-icon-circle{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+  transition:transform .35s var(--spring);
+}
+.val-item:hover .val-icon-circle{transform:rotate(10deg) scale(1.1)}
+.val-title{
+  font-family:var(--font-d);font-size:1.8rem;font-weight:400;
+  color:var(--brown);line-height:1.1;
+}
+.val-title em{font-style:italic}
+.val-ar{font-family:var(--font-ar);font-size:.9rem;color:var(--muted);opacity:.55}
+.val-desc{font-size:.84rem;font-weight:300;color:var(--muted);line-height:1.8}
+
+/* ══════════════════════════════════════════
+   ▌ PEOPLE — TEAM
+══════════════════════════════════════════ */
+.people-section{
+  background:var(--brown);
+  padding:112px 72px;
+  position:relative;overflow:hidden;
+}
+.people-section::before{
+  content:'العائلة';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:var(--font-ar);font-size:20rem;font-weight:700;
+  color:rgba(255,255,255,.018);pointer-events:none;user-select:none;
+  white-space:nowrap;
+}
+.people-header{margin-bottom:64px}
+.people-section .section-eyebrow{color:var(--terra-l)}
+.people-section .section-eyebrow::before{background:var(--terra-l)}
+.people-section .section-title{color:var(--cream)}
+.people-section .section-title em{color:var(--terra-l)}
+.people-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.person-card{
+  position:relative;overflow:hidden;border-radius:4px;
+  background:var(--brown-m);
+  transition:transform .4s var(--ease);
+}
+.person-card:hover{transform:translateY(-6px)}
+.person-img{
+  height:340px;position:relative;overflow:hidden;
+}
+.person-img-bg{position:absolute;inset:0}
+.person-img img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:saturate(.72) contrast(1.1) grayscale(.2);
+  transition:transform .8s var(--ease),filter .5s;
+}
+.person-card:hover .person-img img{transform:scale(1.05);filter:saturate(.85) contrast(1.05) grayscale(0)}
+.person-img-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,18,8,.8) 0%,transparent 55%);
+  z-index:1;
+}
+.person-info{padding:24px 28px 30px}
+.person-name{font-family:var(--font-d);font-size:1.5rem;font-weight:400;color:var(--cream);margin-bottom:4px}
+.person-role{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);margin-bottom:12px}
+.person-quote{font-size:.82rem;font-weight:300;color:rgba(200,178,133,.55);line-height:1.7;font-style:italic}
+
+/* ══════════════════════════════════════════
+   ▌ TESTIMONIALS MINI
+══════════════════════════════════════════ */
+.trust-strip{
+  background:var(--cream);
+  padding:80px 72px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.ts-card{
+  padding:36px;background:var(--warm);border-radius:4px;
+  transition:transform .4s,box-shadow .4s;
+}
+.ts-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(28,18,8,.08)}
+.ts-stars{color:var(--terra);font-size:.88rem;margin-bottom:14px}
+.ts-text{
+  font-family:var(--font-d);font-size:1.08rem;font-style:italic;
+  font-weight:300;line-height:1.72;color:var(--brown);margin-bottom:18px;
+}
+.ts-author{display:flex;align-items:center;gap:12px}
+.ts-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:.95rem;font-weight:500;flex-shrink:0}
+.ts-name{font-size:.8rem;font-weight:500;color:var(--brown)}
+.ts-loc{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+
+/* ══════════════════════════════════════════
+   ▌ CTA SECTION
+══════════════════════════════════════════ */
+.cta-section{
+  background:var(--terra);
+  padding:96px 72px;
+  display:grid;grid-template-columns:1fr auto;
+  gap:80px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;right:-80px;top:-80px;
+  width:420px;height:420px;border-radius:50%;
+  background:rgba(255,255,255,.06);pointer-events:none;
+}
+.cs-eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.cs-eyebrow::before{content:'';width:24px;height:1px;background:rgba(255,255,255,.35);flex-shrink:0}
+.cs-title{font-family:var(--font-d);font-size:clamp(2.4rem,4vw,4.5rem);font-weight:300;line-height:1.05;color:var(--cream)}
+.cs-title em{font-style:italic;color:rgba(255,255,255,.65)}
+.cs-ar{font-family:var(--font-ar);font-size:1rem;color:rgba(255,255,255,.3);margin-top:10px}
+.cta-btns{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.btn-white{padding:16px 36px;background:#fff;color:var(--terra);border:none;font-family:var(--font-b);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;transition:all .3s;white-space:nowrap}
+.btn-white:hover{background:var(--cream);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.btn-wa-cta{padding:16px 36px;background:#25D366;color:#fff;border:none;font-family:var(--font-b);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;border-radius:2px;transition:all .3s;white-space:nowrap;display:flex;align-items:center;gap:9px;justify-content:center}
+.btn-wa-cta:hover{background:#1ab854;transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.35)}
+
+/* ══════════════════════════════════════════
+   ▌ FOOTER
+══════════════════════════════════════════ */
+footer{background:var(--brown);padding:64px 72px 32px}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:56px;margin-bottom:56px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.06)}
+.f-logo{font-family:var(--font-d);font-size:1.7rem;font-weight:400;color:var(--cream);display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.f-gem{width:20px;height:20px;background:var(--terra);border-radius:50% 50% 50% 0;transform:rotate(-45deg);flex-shrink:0}
+.f-tagline{font-size:.86rem;color:var(--sand);line-height:1.75;font-weight:300;max-width:240px;margin-bottom:8px}
+.f-ar{font-family:var(--font-ar);font-size:.95rem;color:rgba(200,178,133,.3);margin-bottom:22px}
+.f-wa{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:1px solid rgba(37,211,102,.25);color:#4CD883;border-radius:2px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(37,211,102,.08);transition:background .3s}
+.f-wa:hover{background:rgba(37,211,102,.16)}
+.f-col-h{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin-bottom:22px;font-weight:400}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.f-links a{font-size:.84rem;color:rgba(200,178,133,.45);font-weight:300;transition:color .3s;display:flex;align-items:center;gap:6px}
+.f-links a::before{content:'';width:0;height:1px;background:var(--terra);transition:width .3s;flex-shrink:0}
+.f-links a:hover{color:var(--cream)}.f-links a:hover::before{width:10px}
+.f-contact-item{display:flex;align-items:center;gap:10px;font-size:.82rem;color:rgba(200,178,133,.4);margin-bottom:10px;font-weight:300}
+.f-contact-item svg{color:var(--terra);flex-shrink:0}
+.footer-btm{display:flex;justify-content:space-between;align-items:center}
+.f-copy{font-size:.72rem;color:rgba(200,178,133,.22);letter-spacing:.06em}
+.f-socs{display:flex;gap:12px}
+.f-soc{width:34px;height:34px;border:1px solid rgba(255,255,255,.07);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(200,178,133,.3);font-size:.72rem;transition:all .3s}
+.f-soc:hover{border-color:var(--terra);color:var(--terra);transform:translateY(-2px)}
+
+/* ══════════════════════════════════════════
+   FLOATING ELEMENTS
+══════════════════════════════════════════ */
+.fwa{position:fixed;bottom:28px;right:28px;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:700;box-shadow:0 8px 22px rgba(37,211,102,.42);transition:transform .3s,box-shadow .3s}
+.fwa:hover{transform:scale(1.1) translateY(-3px);box-shadow:0 14px 38px rgba(37,211,102,.5)}
+.fwa::before{content:'';position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(37,211,102,.3);animation:pulse 2.5s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}70%{transform:scale(1.9);opacity:0}100%{opacity:0}}
+</style>
+</head>
+<body>
+
+<div id="cur"></div><div id="curR"></div>
+
+<!-- ════ NAV ════════════════════════════════════════════ -->
+<nav id="nav" class="dark-hero">
+  <a href="ferme-beldi-products.html" class="logo">
+    <div class="logo-gem"></div>
+    <span class="logo-text">Ferme<strong>Beldi</strong></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Accueil</a></li>
+    <li><a href="ferme-beldi-products.html">Nos Produits</a></li>
+    <li><a href="#" class="on">Notre Histoire</a></li>
+    <li><a href="#">Livraison</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="cart-btn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <div class="cart-dot">0</div>
+    </button>
+    <button class="btn-wa-sm">Commander</button>
+  </div>
+</nav>
+
+<!-- ════ HERO ════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-left-bg"></div>
+    <div class="hero-calligraphy">بلدي</div>
+
+    <p class="hero-eyebrow">Notre Histoire · منذ 2018</p>
+    <h1 class="hero-h1">
+      Une passion
+      <em>qui nourrit.</em>
+    </h1>
+    <p class="hero-sub">
+      Depuis 2018, notre famille produit des œufs et des produits laitiers 100% naturels selon les méthodes traditionnelles marocaines — comme le faisaient nos grands-parents, pour les familles d'aujourd'hui.
+    </p>
+    <div class="hero-cta-row">
+      <button class="btn-terra" onclick="document.querySelector('.timeline-section').scrollIntoView({behavior:'smooth'})">Notre parcours →</button>
+      <a href="ferme-beldi-products.html" class="btn-outline-light">Voir nos produits</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Découvrir
+    </div>
+    <div class="hero-year-stamp">2018</div>
+  </div>
+
+  <div class="hero-right">
+    <!-- tall left cell -->
+    <div class="hrc big bg-farm">
+      <img src="https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=900&q=83&fit=crop"
+           alt="Notre ferme" onerror="this.style.display='none'">
+      <div class="hrc-label">Notre ferme · Casablanca</div>
+    </div>
+    <!-- top right -->
+    <div class="hrc bg-morning">
+      <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=700&q=83&fit=crop"
+           alt="Nos animaux" onerror="this.style.display='none'">
+      <div class="hrc-label">Nos animaux</div>
+    </div>
+    <!-- bottom right -->
+    <div class="hrc bg-hand">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=83&fit=crop"
+           alt="Récolte à la main" onerror="this.style.display='none'">
+      <div class="hrc-label">Récolte à la main</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MARQUEE ════════════════════════════════════════ -->
+<div class="marquee-bar">
+  <div class="marquee-track" id="mq">
+    <div class="mi">
+      Ferme familiale depuis 2018 <span class="mdot"></span>
+      Casablanca & Rabat <span class="mdot"></span>
+      100% Naturel <span class="mdot"></span>
+      Sans antibiotiques <span class="mdot"></span>
+      Élevage en plein air <span class="mdot"></span>
+      Récolte quotidienne à l'aube <span class="mdot"></span>
+      Paiement à la livraison <span class="mdot"></span>
+      من المزرعة لمائدتك <span class="mdot"></span>
+      Ferme familiale depuis 2018 <span class="mdot"></span>
+      Casablanca & Rabat <span class="mdot"></span>
+      100% Naturel <span class="mdot"></span>
+      Sans antibiotiques <span class="mdot"></span>
+      Élevage en plein air <span class="mdot"></span>
+      Récolte quotidienne à l'aube <span class="mdot"></span>
+      Paiement à la livraison <span class="mdot"></span>
+      من المزرعة لمائدتك <span class="mdot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ════ OPENING QUOTE ══════════════════════════════════ -->
+<div class="opening-quote">
+  <p class="oq-label rv">Citation fondatrice</p>
+  <div class="oq-content">
+    <span class="oq-mark rv">❝</span>
+    <p class="oq-text rv d1">
+      Il était devenu impossible de trouver des œufs et du lait <em>vraiment frais</em> — comme ceux que nous avions grandi en dégustant chez nos grands-parents. Alors nous avons décidé de les faire nous-mêmes.
+    </p>
+    <p class="oq-attr rv d2">— Youssef Tazi, fondateur de Ferme Beldi</p>
+  </div>
+</div>
+
+<!-- ════ ORIGIN STORY ═══════════════════════════════════ -->
+<section class="origin">
+  <div class="origin-img rv">
+    <div style="position:absolute;inset:0;background:linear-gradient(145deg,#3C4926,#1C1208)"></div>
+    <img src="https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=1000&q=83&fit=crop"
+         alt="La ferme" onerror="this.style.display='none'">
+    <div class="origin-img-ov"></div>
+  </div>
+  <div class="origin-text">
+    <p class="section-eyebrow rv">Pourquoi Ferme Beldi ?</p>
+    <h2 class="section-title rv d1">Retourner aux <em>sources.</em></h2>
+    <p class="body-text rv d2">
+      Tout a commencé par un constat simple et douloureux : en 2018, notre famille cherchait des œufs frais, du vrai lait de vache — <strong>des produits comme ceux de notre enfance</strong>, comme ceux que nos grands-parents produisaient dans leur douar.
+    </p>
+    <p class="body-text rv d3">
+      Ce que l'on trouvait en supermarché n'avait plus ni goût ni âme. Alors <strong>notre famille a décidé de revenir aux sources</strong>. Nous avons acquis un terrain aux abords de Casablanca, planté nos premières herbes, accueilli nos premières poules et nos premières vaches.
+    </p>
+    <p class="body-text rv d4">
+      Ferme Beldi est née de cette conviction simple : <strong>chaque famille marocaine mérite de manger ce que nos grands-parents mangeaient</strong> — frais, naturel, honnête. Livré directement à leur porte.
+    </p>
+    <div class="origin-signature rv d5">La famille Tazi</div>
+    <div class="origin-since rv d5">Fondateurs · Casablanca, 2018</div>
+
+    <div class="stat-float sf1 rv d3">
+      <div class="stat-num" data-count="800" data-suffix="+">0</div>
+      <div class="stat-lbl">Familles fidèles</div>
+    </div>
+    <div class="stat-float sf2 rv d4">
+      <div class="stat-num" data-count="6" data-suffix=" ans">0</div>
+      <div class="stat-lbl">D'expérience</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ STATS BAND ══════════════════════════════════════ -->
+<div class="stats-band">
+  <div class="stat-item rv">
+    <div class="si-number" data-count="800" data-suffix="+">0+</div>
+    <div class="si-label">Familles servies</div>
+    <p class="si-desc">À Casablanca et Rabat — et leur nombre grandit chaque semaine.</p>
+  </div>
+  <div class="stat-item rv d1">
+    <div class="si-number" data-count="200" data-suffix="">0</div>
+    <div class="si-label">Poules en plein air</div>
+    <p class="si-desc">Sur 3 hectares de prairie. Élevées sans cage, sans stress, sans chimie.</p>
+  </div>
+  <div class="stat-item rv d2">
+    <div class="si-number" data-count="6" data-suffix="">0</div>
+    <div class="si-label">Ans d'expérience</div>
+    <p class="si-desc">Depuis 2018, nous affinons notre savoir-faire jour après jour.</p>
+  </div>
+  <div class="stat-item rv d3">
+    <div class="si-number" data-count="5" data-suffix="h00">0h00</div>
+    <div class="si-label">Heure de récolte</div>
+    <p class="si-desc">Chaque matin, avant le lever du soleil. La fraîcheur commence là.</p>
+  </div>
+</div>
+
+<!-- ════ TIMELINE ════════════════════════════════════════ -->
+<section class="timeline-section">
+  <div class="timeline-header">
+    <div>
+      <p class="section-eyebrow rv">Notre parcours</p>
+      <h2 class="section-title rv d1">Six ans de <em>passion</em><br>et de travail.</h2>
+    </div>
+    <p class="tl-intro-text rv d2">
+      Ferme Beldi n'est pas née d'un business plan. Elle est née d'une <strong>nostalgie du goût vrai</strong> et d'une conviction profonde que l'authenticité méritait d'être défendue, une livraison à la fois.
+    </p>
+  </div>
+
+  <div class="timeline">
+
+    <!-- 2018 -->
+    <div class="tl-item rv">
+      <div class="tl-text">
+        <div class="tl-milestone" style="background:rgba(184,90,40,.12);color:var(--terra);border:1px solid rgba(184,90,40,.22)">
+          ✦ Fondation
+        </div>
+        <div class="tl-year">2018 <small>· Le début</small></div>
+        <h3 class="tl-event-title">La famille <em>plante ses racines</em></h3>
+        <p class="tl-event-desc">
+          Youssef et Fatima Tazi acquièrent 3 hectares de terrain aux abords de Casablanca. Premières poules arrivées, premiers plans de prairie plantés. La ferme n'a pas encore de nom — elle n'a que de l'espoir et beaucoup de travail à fournir.
+        </p>
+        <p class="tl-event-ar">بداية الرحلة — غرسنا الجذور</p>
+      </div>
+      <div class="tl-center">
+        <div class="tl-dot"></div>
+      </div>
+      <div class="tl-visual">
+        <div class="tl-img">
+          <div style="position:absolute;inset:0;background:linear-gradient(145deg,#3C4926,#1C1208)"></div>
+          <img src="https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=800&q=82&fit=crop"
+               alt="2018 - Les débuts" onerror="this.style.display='none'">
+          <div class="tl-img-caption">Casablanca, 2018</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2019 -->
+    <div class="tl-item rv d1">
+      <div class="tl-text">
+        <div class="tl-milestone" style="background:rgba(90,106,56,.1);color:var(--olive-m);border:1px solid rgba(90,106,56,.2)">
+          ✦ Premières récoltes
+        </div>
+        <div class="tl-year">2019 <small>· La première année</small></div>
+        <h3 class="tl-event-title">Les premiers <em>œufs beldi</em></h3>
+        <p class="tl-event-desc">
+          Nos 50 premières poules commencent à pondre. Les premiers plateaux d'œufs beldi sont livrés à la famille élargie et aux voisins. La réaction est unanime : <em>"C'est le goût de chez nous."</em> La conviction se transforme en certitude.
+        </p>
+        <p class="tl-event-ar">البيض الأول — طعم الأصالة</p>
+      </div>
+      <div class="tl-center"><div class="tl-dot"></div></div>
+      <div class="tl-visual">
+        <div class="tl-img">
+          <div style="position:absolute;inset:0;background:linear-gradient(145deg,#5C3E18,#1C1208)"></div>
+          <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=800&q=82&fit=crop"
+               alt="2019 - Premiers oeufs" onerror="this.style.display='none'">
+          <div class="tl-img-caption">Les premières récoltes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2020 -->
+    <div class="tl-item rv d1">
+      <div class="tl-text">
+        <div class="tl-milestone" style="background:rgba(90,122,138,.1);color:#5A7A8A;border:1px solid rgba(90,122,138,.2)">
+          ✦ Expansion
+        </div>
+        <div class="tl-year">2020 <small>· Le lait arrive</small></div>
+        <h3 class="tl-event-title">Nos premières <em>vaches laitières</em></h3>
+        <p class="tl-event-desc">
+          Malgré une année difficile pour le monde entier, Ferme Beldi accueille ses trois premières vaches. Le lait frais non pasteurisé est ajouté à l'offre. Les clients parlent de "retrouver le goût du lait de campagne" — exactement ce que nous voulions entendre.
+        </p>
+        <p class="tl-event-ar">الحليب الطازج — مذاق الطفولة</p>
+      </div>
+      <div class="tl-center"><div class="tl-dot"></div></div>
+      <div class="tl-visual">
+        <div class="tl-img">
+          <div style="position:absolute;inset:0;background:linear-gradient(145deg,#2A3C4A,#0E1B24)"></div>
+          <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=800&q=82&fit=crop"
+               alt="2020 - Lait frais" onerror="this.style.display='none'">
+          <div class="tl-img-caption">Premières vaches · 2020</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2022 -->
+    <div class="tl-item rv d1">
+      <div class="tl-text">
+        <div class="tl-milestone" style="background:rgba(184,112,48,.1);color:#B87030;border:1px solid rgba(184,112,48,.2)">
+          ✦ Savoir-faire artisanal
+        </div>
+        <div class="tl-year">2022 <small>· L'artisanat</small></div>
+        <h3 class="tl-event-title">Fromages & yaourts <em>maison</em></h3>
+        <p class="tl-event-desc">
+          Notre production de lait nous permet d'aller plus loin. Avec les recettes de la mère de Youssef, nous lançons notre fromage beldi artisanal et notre yaourt fermenté 24h. Chaque pièce de fromage est façonnée à la main. Aucun raccourci industriel.
+        </p>
+        <p class="tl-event-ar">الجبن والزبادي — وصفات جدتنا</p>
+      </div>
+      <div class="tl-center"><div class="tl-dot"></div></div>
+      <div class="tl-visual">
+        <div class="tl-img">
+          <div style="position:absolute;inset:0;background:linear-gradient(145deg,#5A3C18,#241808)"></div>
+          <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=800&q=82&fit=crop"
+               alt="2022 - Fromages" onerror="this.style.display='none'">
+          <div class="tl-img-caption">Fromage artisanal · 2022</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2024 -->
+    <div class="tl-item rv d1">
+      <div class="tl-text">
+        <div class="tl-milestone" style="background:rgba(184,90,40,.12);color:var(--terra);border:1px solid rgba(184,90,40,.22)">
+          ✦ Aujourd'hui
+        </div>
+        <div class="tl-year">2024–26 <small>· Et maintenant</small></div>
+        <h3 class="tl-event-title">800+ familles, <em>une mission.</em></h3>
+        <p class="tl-event-desc">
+          Aujourd'hui, plus de 800 familles à Casablanca et Rabat reçoivent leurs produits Ferme Beldi chaque semaine. 200 poules, un troupeau de vaches, une cave d'affinage et une équipe de 8 personnes — tous unis autour d'une seule mission : vous livrer l'authenticité.
+        </p>
+        <p class="tl-event-ar">اليوم — ٨٠٠+ عائلة تثق بنا</p>
+      </div>
+      <div class="tl-center"><div class="tl-dot"></div></div>
+      <div class="tl-visual">
+        <div class="tl-img">
+          <div style="position:absolute;inset:0;background:linear-gradient(145deg,#4A3820,#1C1208)"></div>
+          <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=800&q=82&fit=crop"
+               alt="2024 - Ferme Beldi aujourd'hui" onerror="this.style.display='none'">
+          <div class="tl-img-caption">Ferme Beldi · 2026</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+</section>
+
+<!-- ════ PULL QUOTE ══════════════════════════════════════ -->
+<div class="pull-quote">
+  <div class="pq-left rv">
+    <p class="pq-label">Fondatrice</p>
+    <p class="pq-author-name">Fatima Tazi</p>
+    <p class="pq-author-role">Co-fondatrice & Responsable qualité</p>
+  </div>
+  <blockquote class="pq-text rv d2">
+    "Chaque matin à 5h, quand je ramasse les premiers œufs encore chauds, je pense aux familles qui vont les manger au petit-déjeuner. <em>C'est pour elles que nous nous levons si tôt.</em> C'est notre raison d'être."
+    <span class="pq-ar">كل صباح، حين أجمع البيض الدافئ، أفكر في العائلات التي ستأكله على الإفطار</span>
+  </blockquote>
+</div>
+
+<!-- ════ THE FARM ════════════════════════════════════════ -->
+<section class="farm-section">
+  <div class="farm-header">
+    <div>
+      <p class="section-eyebrow rv">Notre ferme</p>
+      <h2 class="section-title rv d1">3 hectares de <em>nature vraie.</em></h2>
+    </div>
+    <p class="farm-desc rv d2">
+      Située aux abords de Casablanca, notre ferme s'étend sur plusieurs hectares de terrain verdoyant. Nos poules <strong>picorent librement</strong> sous le soleil marocain. Nos vaches <strong>paissent dans des prairies fraîches</strong>, loin de tout produit chimique. La nature fait le travail — nous, on l'accompagne avec soin.
+    </p>
+  </div>
+  <div class="farm-mosaic">
+    <div class="fm tall bg-farm rvL">
+      <img src="https://images.unsplash.com/photo-1500595046743-cd271d694e30?w=1000&q=83&fit=crop"
+           alt="La prairie" onerror="this.style.display='none'">
+      <div class="fm-overlay"></div>
+      <div class="fm-caption">La prairie · 3 hectares</div>
+    </div>
+    <div class="fm bg-morning rv">
+      <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=700&q=83&fit=crop"
+           alt="Nos animaux" onerror="this.style.display='none'">
+      <div class="fm-overlay"></div>
+      <div class="fm-caption">Nos vaches laitières</div>
+    </div>
+    <div class="fm bg-cow rv d1">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=83&fit=crop"
+           alt="Nos poules" onerror="this.style.display='none'">
+      <div class="fm-overlay"></div>
+      <div class="fm-caption">Nos poules en plein air</div>
+    </div>
+    <div class="fm bg-hand rv d1">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=83&fit=crop"
+           alt="La cave" onerror="this.style.display='none'">
+      <div class="fm-overlay"></div>
+      <div class="fm-caption">Cave d'affinage · fromages</div>
+    </div>
+    <div class="fm bg-farm rv d2">
+      <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=700&q=83&fit=crop"
+           alt="La récolte" onerror="this.style.display='none'">
+      <div class="fm-overlay"></div>
+      <div class="fm-caption">Les prairies verdoyantes</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ DAY IN THE LIFE ═════════════════════════════════ -->
+<section class="daylife">
+  <div class="daylife-header">
+    <div>
+      <p class="section-eyebrow rv">5h00 → 12h00</p>
+      <h2 class="section-title rv d1">Une journée à <em>la ferme.</em></h2>
+    </div>
+    <p class="dl-intro rv d2">
+      Entre le lever du soleil et votre table, il se passe <strong>des heures de travail silencieux</strong>. Voici ce que nos fermiers font chaque matin pendant que vous dormez encore.
+    </p>
+  </div>
+
+  <div class="dl-steps">
+    <div class="dl-step rv">
+      <div class="dl-icon-wrap" style="background:rgba(184,90,40,.1)">🌅</div>
+      <div class="dl-time">5h00</div>
+      <div class="dl-title">Lever & Récolte</div>
+      <p class="dl-desc">Les fermiers récoltent les œufs encore chauds, un par un, à la main.</p>
+    </div>
+    <div class="dl-step rv d1">
+      <div class="dl-icon-wrap" style="background:rgba(90,106,56,.1)">🐄</div>
+      <div class="dl-time">6h00</div>
+      <div class="dl-title">Traite des vaches</div>
+      <p class="dl-desc">Traite manuelle dans le calme du petit matin. Le lait est mis en bouteille immédiatement.</p>
+    </div>
+    <div class="dl-step rv d2">
+      <div class="dl-icon-wrap" style="background:rgba(200,144,26,.1)">🔬</div>
+      <div class="dl-time">7h00</div>
+      <div class="dl-title">Inspection & tri</div>
+      <p class="dl-desc">Chaque œuf est inspecté à contre-jour. Le lait est analysé. Seul le meilleur part.</p>
+    </div>
+    <div class="dl-step rv d3">
+      <div class="dl-icon-wrap" style="background:rgba(184,112,48,.1)">📦</div>
+      <div class="dl-time">8h00</div>
+      <div class="dl-title">Emballage</div>
+      <p class="dl-desc">Mise en plateaux recyclables, étiquetage avec date et lot. Prêt pour la route.</p>
+    </div>
+    <div class="dl-step rv d4">
+      <div class="dl-icon-wrap" style="background:rgba(90,106,56,.1)">🚐</div>
+      <div class="dl-time">9h–12h</div>
+      <div class="dl-title">Livraison chez vous</div>
+      <p class="dl-desc">En camion isotherme à travers Casablanca et Rabat. Frais garanti à votre porte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ VALUES ══════════════════════════════════════════ -->
+<section class="values-section">
+  <div class="values-header">
+    <div>
+      <p class="section-eyebrow rv">Ce en quoi nous croyons</p>
+      <h2 class="section-title rv d1">Nos <em>valeurs.</em></h2>
+    </div>
+    <p class="values-intro rv d2">
+      Ces valeurs ne sont pas des mots sur un site web. Ce sont les principes qui guident <strong>chaque décision que nous prenons</strong>, chaque matin, depuis 2018.
+    </p>
+  </div>
+
+  <div class="values-grid">
+    <div class="val-item rv" style="--accent:#C8901A">
+      <div class="val-num" style="color:var(--terra)">01</div>
+      <div class="val-icon-circle" style="background:rgba(184,90,40,.1)">🌿</div>
+      <div>
+        <div class="val-title">100% <em>Naturel</em></div>
+        <div class="val-ar">طبيعي بالكامل</div>
+      </div>
+      <p class="val-desc">Aucun additif, aucun conservateur, aucun antibiotique, aucune hormone. Ce que nous produisons est exactement ce que la nature donne — ni plus, ni moins. C'est notre engagement le plus fondamental.</p>
+      <div style="height:2px;background:rgba(184,90,40,.15);border-radius:1px;margin-top:8px"><div style="height:100%;width:100%;background:var(--terra);border-radius:1px"></div></div>
+    </div>
+
+    <div class="val-item rv d1">
+      <div class="val-num" style="color:var(--olive)">02</div>
+      <div class="val-icon-circle" style="background:rgba(60,73,38,.1)">👨‍👩‍👧‍👦</div>
+      <div>
+        <div class="val-title">Famille <em>d'abord</em></div>
+        <div class="val-ar">العائلة أولاً</div>
+      </div>
+      <p class="val-desc">Nous produisons ce que nous donnons à nos propres enfants. Si ce n'est pas assez bon pour eux, ce n'est pas assez bon pour vous. C'est notre test de qualité ultime — pas un label, pas un certificat.</p>
+      <div style="height:2px;background:rgba(60,73,38,.15);border-radius:1px;margin-top:8px"><div style="height:100%;width:80%;background:var(--olive);border-radius:1px"></div></div>
+    </div>
+
+    <div class="val-item rv d2">
+      <div class="val-num" style="color:#C8901A">03</div>
+      <div class="val-icon-circle" style="background:rgba(200,144,26,.1)">🇲🇦</div>
+      <div>
+        <div class="val-title">Fièrement <em>Marocain</em></div>
+        <div class="val-ar">فخورون بأصولنا</div>
+      </div>
+      <p class="val-desc">Produit localement, pour les familles marocaines. Nos recettes viennent de nos grand-mères, notre lait vient de nos prairies, nos livraisons couvrent nos villes. Tout ce que nous faisons est ancré dans notre terre.</p>
+      <div style="height:2px;background:rgba(200,144,26,.15);border-radius:1px;margin-top:8px"><div style="height:100%;width:95%;background:#C8901A;border-radius:1px"></div></div>
+    </div>
+
+    <div class="val-item rv d3">
+      <div class="val-num" style="color:var(--olive-m)">04</div>
+      <div class="val-icon-circle" style="background:rgba(90,106,56,.1)">♻️</div>
+      <div>
+        <div class="val-title"><em>Durable</em> & responsable</div>
+        <div class="val-ar">مستدام ومسؤول</div>
+      </div>
+      <p class="val-desc">Respect de l'environnement, bien-être animal, emballages recyclables. Nous construisons une ferme qui existera encore dans 50 ans — pour nos enfants et les leurs. La durabilité n'est pas une option pour nous, c'est une obligation morale.</p>
+      <div style="height:2px;background:rgba(90,106,56,.15);border-radius:1px;margin-top:8px"><div style="height:100%;width:75%;background:var(--olive-m);border-radius:1px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PEOPLE ═══════════════════════════════════════════ -->
+<section class="people-section">
+  <div class="people-header">
+    <p class="section-eyebrow rv">L'équipe</p>
+    <h2 class="section-title rv d1">Les visages derrière <em>chaque plateau.</em></h2>
+  </div>
+
+  <div class="people-grid">
+    <div class="person-card rv">
+      <div class="person-img">
+        <div class="person-img-bg" style="background:linear-gradient(145deg,#5C3E18,#1C1208)"></div>
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=83&fit=crop&crop=face"
+             alt="Youssef Tazi" onerror="this.style.display='none'">
+        <div class="person-img-ov"></div>
+      </div>
+      <div class="person-info">
+        <div class="person-name">Youssef Tazi</div>
+        <div class="person-role">Co-fondateur & Directeur</div>
+        <p class="person-quote">"J'ai grandi en mangeant des œufs que ma mère allait chercher chez le fermier voisin. Je veux que mes enfants aient la même chance."</p>
+      </div>
+    </div>
+
+    <div class="person-card rv d1">
+      <div class="person-img">
+        <div class="person-img-bg" style="background:linear-gradient(145deg,#3C4926,#1C1208)"></div>
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=83&fit=crop&crop=face"
+             alt="Fatima Tazi" onerror="this.style.display='none'">
+        <div class="person-img-ov"></div>
+      </div>
+      <div class="person-info">
+        <div class="person-name">Fatima Tazi</div>
+        <div class="person-role">Co-fondatrice & Qualité</div>
+        <p class="person-quote">"Chaque matin à 5h, je ramasse les œufs encore chauds. Je pense aux familles qui vont les manger. C'est ma motivation quotidienne."</p>
+      </div>
+    </div>
+
+    <div class="person-card rv d2">
+      <div class="person-img">
+        <div class="person-img-bg" style="background:linear-gradient(145deg,#2A3C4A,#1C1208)"></div>
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=83&fit=crop&crop=face"
+             alt="Hassan" onerror="this.style.display='none'">
+        <div class="person-img-ov"></div>
+      </div>
+      <div class="person-info">
+        <div class="person-name">Hassan El Ouafi</div>
+        <div class="person-role">Maître fermier</div>
+        <p class="person-quote">"Je suis éleveur depuis 20 ans. Ici, les animaux sont traités comme de la famille. Ça se voit dans ce qu'ils produisent."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TESTIMONIALS ═══════════════════════════════════ -->
+<div class="trust-strip">
+  <div class="ts-card rv">
+    <div class="ts-stars">★★★★★</div>
+    <p class="ts-text">"Depuis que je commande chez Ferme Beldi, mes enfants ne veulent plus d'autres œufs. Ils reconnaissent la différence à l'œil nu — le jaune orange, pas jaune pâle."</p>
+    <div class="ts-author">
+      <div class="ts-av" style="background:rgba(184,90,40,.12);color:var(--terra)">N</div>
+      <div>
+        <div class="ts-name">Nadia K.</div>
+        <div class="ts-loc">Casablanca · Cliente depuis 1 an</div>
+      </div>
+    </div>
+  </div>
+  <div class="ts-card rv d1">
+    <div class="ts-stars">★★★★★</div>
+    <p class="ts-text">"Le lait a le goût du lait de ma mère au village. Je n'espérais plus retrouver ça à Casablanca. Merci de garder ces saveurs en vie pour nos enfants."</p>
+    <div class="ts-author">
+      <div class="ts-av" style="background:rgba(60,73,38,.12);color:var(--olive)">M</div>
+      <div>
+        <div class="ts-name">Mohamed A.</div>
+        <div class="ts-loc">Casablanca · Client depuis 8 mois</div>
+      </div>
+    </div>
+  </div>
+  <div class="ts-card rv d2">
+    <div class="ts-stars">★★★★★</div>
+    <p class="ts-text">"Ce que j'aime chez Ferme Beldi, c'est qu'on sent que ce sont de vraies personnes qui aiment ce qu'elles font. Ça transparaît dans chaque produit."</p>
+    <div class="ts-author">
+      <div class="ts-av" style="background:rgba(200,144,26,.12);color:#C8901A">S</div>
+      <div>
+        <div class="ts-name">Soumia B.</div>
+        <div class="ts-loc">Rabat · Cliente depuis 6 mois</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ CTA ══════════════════════════════════════════════ -->
+<div class="cta-section">
+  <div>
+    <p class="cs-eyebrow rv">Prêt à goûter la différence ?</p>
+    <h2 class="cs-title rv d1">
+      L'histoire continue
+      <em>dans votre cuisine.</em>
+    </h2>
+    <p class="cs-ar rv d2">القصة تستمر على مائدتكم</p>
+  </div>
+  <div class="cta-btns rv d2">
+    <a href="ferme-beldi-products.html" class="btn-white">Découvrir nos produits →</a>
+    <button class="btn-wa-cta">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Commander par WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- ════ FOOTER ═══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo"><div class="f-gem"></div>Ferme<strong>Beldi</strong></div>
+      <p class="f-tagline">Œufs fermiers et produits laitiers 100% naturels, livrés frais chez vous à Casablanca et Rabat depuis 2018.</p>
+      <p class="f-ar">من المزرعة لمائدتك</p>
+      <a href="#" class="f-wa">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Commander par WhatsApp
+      </a>
+    </div>
+    <div>
+      <p class="f-col-h">Produits</p>
+      <ul class="f-links">
+        <li><a href="#">Œufs Fermiers</a></li><li><a href="#">Lait Frais</a></li>
+        <li><a href="#">Fromages & Beurre</a></li><li><a href="#">Yaourts Naturels</a></li>
+        <li><a href="#">Packs Famille</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-h">Informations</p>
+      <ul class="f-links">
+        <li><a href="#" class="on">Notre Histoire</a></li><li><a href="#">Livraison & Zones</a></li>
+        <li><a href="#">FAQ</a></li><li><a href="#">Abonnement Hebdo</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-h">Contact</p>
+      <div class="f-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>06 XX XX XX XX
+      </div>
+      <div class="f-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contact@fermebeldi.ma
+      </div>
+      <div class="f-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Casablanca, Maroc
+      </div>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <p class="f-copy">© 2026 Ferme Beldi · Tous droits réservés · Produit au Maroc 🇲🇦</p>
+    <div class="f-socs">
+      <a href="#" class="f-soc">f</a>
+      <a href="#" class="f-soc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
+      <a href="#" class="f-soc"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="fwa"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<script>
+/* ── CURSOR ──────────────────── */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.transform=`translate(${mx-4}px,${my-4}px)`;
+});
+(function loop(){
+  rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+  curR.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>curR.classList.add('h'));
+  el.addEventListener('mouseleave',()=>curR.classList.remove('h'));
+});
+
+/* ── NAV ─────────────────────── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('stuck',scrollY>80);
+});
+
+/* ── MARQUEE ─────────────────── */
+const mq=document.getElementById('mq');
+mq.innerHTML+=mq.innerHTML;
+
+/* ── SCROLL REVEAL ───────────── */
+const ro=new IntersectionObserver(es=>
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}})
+,{threshold:.07,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rvL,.rvR,.rvS').forEach(el=>ro.observe(el));
+
+/* ── COUNTER ANIMATION ───────── */
+function animateCounter(el){
+  const target=parseInt(el.dataset.count)||0;
+  const suffix=el.dataset.suffix||'';
+  const duration=1800;
+  const start=performance.now();
+  function update(now){
+    const pct=Math.min((now-start)/duration,1);
+    // ease out cubic
+    const ease=1-Math.pow(1-pct,3);
+    const val=Math.floor(ease*target);
+    el.textContent=val+suffix;
+    if(pct<1)requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+const counterObs=new IntersectionObserver(es=>
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      animateCounter(e.target);
+      counterObs.unobserve(e.target);
+    }
+  })
+,{threshold:.3});
+document.querySelectorAll('[data-count]').forEach(el=>counterObs.observe(el));
+
+/* ── PARALLAX HERO ───────────── */
+window.addEventListener('scroll',()=>{
+  const y=scrollY;
+  const hl=document.querySelector('.hero-left');
+  if(hl&&y<window.innerHeight){
+    hl.style.transform=`translateY(${y*.15}px)`;
+  }
+});
+</script>
+</body>
+</html>
