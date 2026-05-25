@@ -1,0 +1,221 @@
+ footer {
+        background: var(--cream);
+        padding: 80px 80px 0px;
+      }
+
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1.8fr 1fr 1fr 1fr;
+        gap: 64px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .footer-logo {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        font-weight: 400;
+        color: var(--brown);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      .footer-tagline {
+        font-size: 0.88rem;
+        color: var(--sand);
+        line-height: 1.75;
+        font-weight: 300;
+        max-width: 260px;
+      }
+
+      .footer-arabic {
+        font-family: var(--font-arabic);
+        font-size: 0.95rem;
+        color: var(--brown);
+        margin-top: 4px;
+      }
+
+      .footer-whatsapp {
+        padding: 9px 22px;
+        background: var(--olive);
+        color: var(--cream);
+        border: none;
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: capitalize;
+        cursor: pointer;
+        transition:
+          background 0.3s,
+          transform 0.2s;
+        border-radius: 2px;
+        text-decoration: none;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        gap: 4px;
+      }
+
+      .footer-whatsapp:hover {
+        background: var(--olive-light);
+      }
+
+      .footer-col-title {
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--sand);
+        margin-bottom: 24px;
+        font-weight: 500;
+      }
+
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .footer-links a {
+        font-size: 0.88rem;
+        color: var(--brown);
+        text-decoration: none;
+        font-weight: 400;
+        transition: color 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .footer-links a::before {
+        content: "";
+        width: 0;
+        height: 1px;
+        background: var(--terracotta);
+        transition: width 0.3s;
+        flex-shrink: 0;
+      }
+
+      .footer-links a:hover {
+        color: var(--brown);
+      }
+
+      .footer-links a:hover::before {
+        width: 12px;
+      }
+
+      .footer-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.85rem;
+        color: var(--brown);
+        font-weight: 400;
+        margin-bottom: 12px;
+      }
+
+      .footer-contact-item svg {
+        width: 16px;
+        flex-shrink: 0;
+        color: var(--terracotta);
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+      }
+
+      .footer-copy {
+        font-size: 0.75rem;
+        color: var(--brown);
+        letter-spacing: 0.06em;
+
+        margin: 0 auto;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 16px;
+      }
+
+      .social-link {
+        width: 26px;
+        height: 26px;
+        border: 1px solid var(--brown);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: var(--brown);
+        font-size: 0.75rem;
+        transition: all 0.3s;
+      }
+
+      .social-link:hover {
+        border-color: var(--terracotta);
+        color: var(--terracotta);
+        transform: translateY(-2px);
+      }
+
+      /* Floating WhatsApp */
+      .float-wa {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        width: 56px;
+        height: 56px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+        cursor: pointer;
+        z-index: 200;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        text-decoration: none;
+      }
+
+      .float-wa:hover {
+        transform: scale(1.1) translateY(-3px);
+        box-shadow: 0 14px 40px rgba(37, 211, 102, 0.5);
+      }
+
+      .float-wa::before {
+        content: "";
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: rgba(37, 211, 102, 0.3);
+        animation: pulse 2.5s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+
+        70% {
+          transform: scale(1.8);
+          opacity: 0;
+        }
+
+        100% {
+          opacity: 0;
+        }
+      }

@@ -1,0 +1,172 @@
+
+/* ─── NAV ──────────────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition:
+    background 0.5s,
+    padding 0.4s,
+    backdrop-filter 0.5s;
+}
+
+nav.scrolled {
+  background: rgba(250, 248, 245, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 16px 48px;
+  border-bottom: 1px solid rgba(212, 136, 60, 0.12);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+nav.scrolled .nav-logo {
+    color: var(--brown);
+}
+body.ferme-beldi-detail-page .nav-logo {
+  color: var(--brown);
+}
+
+.nav-logo-mark {
+  width: 28px;
+  height: 28px;
+  background: var(--olive-light);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+/* ✅ Condition pour ferme-beldi-detail.php */
+body.ferme-beldi-detail-page .nav-links a {
+  color: var(--brown);
+}
+
+nav.scrolled .nav-links a {
+  color: var(--brown);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--terracotta);
+  transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-links a:hover {
+  color: var(--terracotta);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-cart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  position: relative;
+}
+
+.cart-dot {
+  width: 18px;
+  height: 18px;
+  background: var(--terracotta);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: white;
+  font-weight: 500;
+}
+
+.nav-whatsapp {
+  padding: 9px 22px;
+  background: var(--olive);
+  color: var(--cream);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    transform 0.2s;
+  border-radius: 2px;
+}
+
+.nav-whatsapp:hover {
+  background: var(--olive-light);
+  transform: translateY(-1px);
+}
+
+/* ─── RESPONSIVE NAV ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  nav {
+    padding: 16px 20px;
+  }
+  nav.scrolled {
+    padding: 12px 20px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .nav-whatsapp {
+    font-size: 0.7rem;
+    padding: 8px 14px;
+  }
+}
+
+nav.stuck{background: var(--cream);;backdrop-filter:blur(16px);padding:14px 56px;border-color:rgba(184,90,40,.12)}
